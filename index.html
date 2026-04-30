@@ -605,21 +605,13 @@ function shareInvite() {
 
 async function shareCard() {
   if (!TG_ID) { showToast('Open via @xDegenDuck100Bot'); return; }
-  try {
-    showToast('📤 Sending card…');
-    const r = await fetch(`${API}/api/game/sharecard`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({telegramId: TG_ID}),
-      signal: AbortSignal.timeout(15000)
-    });
-    const d = await r.json();
-    showToast(d.success ? '✅ Card sent! Check your bot DM 🦆' : '⚠️ Could not send. Try again.');
-  } catch(e) {
-    showToast('⚠️ Could not send. Try again.');
-    console.error('sharecard error:', e);
-  }
+  const best = playerData?.bestClickFmt || '–';
+  const refCode = playerData?.inviteLink?.split('ref_')[1] || '';
+  const link = `https://t.me/xDegenDuck100Bot?start=ref_${refCode}`;
+  const text = `🦆 $DEGEN 100 SOL Button\n⏱ My best: ${best}\nLast click wins 100 SOL!\n${link}`;
+  tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
 }
+
 
 function buyTries(n,s,e) { openLink('https://t.me/xDegenDuck100Bot?start=buy'); showToast(`${e} Opening payment for ${n} tries (${s} ⭐)`); }
 
