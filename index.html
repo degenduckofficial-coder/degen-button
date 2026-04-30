@@ -605,13 +605,161 @@ function shareInvite() {
 
 async function shareCard() {
   if (!TG_ID) { showToast('Open via @xDegenDuck100Bot'); return; }
-  const best = playerData?.bestClickFmt || '–';
-  const refCode = playerData?.inviteLink?.split('ref_')[1] || '';
-  const link = `https://t.me/xDegenDuck100Bot?start=ref_${refCode}`;
-  const text = `🦆 $DEGEN 100 SOL Button\n⏱ My best: ${best}\nLast click wins 100 SOL!\n${link}`;
-  tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
-}
+  if (!playerData?.bestClickMs && !S.best) { showToast('🦆 Click the button first!'); return; }
 
+  showToast('🎨 Generating card…');
+
+  const best    = playerData?.bestClickFmt || fmt(S.best) || '–';
+  const rank    = playerData?.rank
+    ? (playerData.rank<=3 ? ['🥇','🥈','🥉'][playerData.rank-1] : `#${playerData.rank}`)
+    : 'Unranked';
+  const streak  = playerData?.streakDays   || 0;
+  const invites = playerData?.referralCount || 0;
+  const refCode = playerData?.inviteLink?.split('ref_')[1] || '';
+  const link    = `https://t.me/xDegenDuck100Bot?start=ref_${refCode}`;
+
+  // ── Build canvas ──
+  const W = 640, H = 360;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0,   '#020209');
+  bg.addColorStop(0.5, '#07071a');
+  bg.addColorStop(1,   '#020209');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(0,255,136,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  // Glow orbs
+  const g1 = ctx.createRadialGradient(0, 0, 0, 0, 0, 280);
+  g1.addColorStop(0, 'rgba(153,69,255,0.12)'); g1.addColorStop(1, 'transparent');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+  const g2 = ctx.createRadialGradient(W, H, 0, W, H, 240);
+  g2.addColorStop(0, 'rgba(255,45,107,0.1)'); g2.addColorStop(1, 'transparent');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  // Border
+  ctx.strokeStyle = 'rgba(0,255,136,0.15)'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(1, 1, W-2, H-2);
+  // Inner accent line top
+  ctx.strokeStyle = 'rgba(0,255,136,0.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(120,0); ctx.stroke();
+
+  // Left accent bar
+  const lbar = ctx.createLinearGradient(0,0,0,H);
+  lbar.addColorStop(0,'#00ff88'); lbar.addColorStop(1,'transparent');
+  ctx.fillStyle = lbar; ctx.fillRect(0, 0, 2, H);
+
+  // Duck emoji + logo
+  ctx.font = '28px serif'; ctx.fillText('🦆', 24, 48);
+  ctx.font = 'bold 22px "Arial Black", sans-serif';
+  ctx.fillStyle = '#00ff88'; ctx.fillText('$DEGEN', 60, 46);
+  ctx.font = '11px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.25)';
+  ctx.fillText('100 SOL BUTTON', 60, 62);
+
+  // Divider
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(24, 80); ctx.lineTo(W-24, 80); ctx.stroke();
+
+  // Best Click — big hero number
+  ctx.font = '11px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillText('BEST CLICK', 24, 108);
+  ctx.font = 'bold 64px "Arial Black", monospace';
+  const bestGrad = ctx.createLinearGradient(24, 110, 24+300, 170);
+  bestGrad.addColorStop(0, '#00ff88'); bestGrad.addColorStop(1, '#00cc66');
+  ctx.fillStyle = bestGrad;
+  ctx.fillText(best, 24, 178);
+
+  // Glow under best click
+  ctx.shadowColor = '#00ff88'; ctx.shadowBlur = 30;
+  ctx.font = 'bold 64px "Arial Black", monospace';
+  ctx.globalAlpha = 0.18;
+  ctx.fillText(best, 24, 178);
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+
+  // Stats grid — right side
+  const stats = [
+    { label: 'RANK',    value: rank,            color: '#ffd700' },
+    { label: 'STREAK',  value: streak+'d 🔥',   color: '#ff2d6b' },
+    { label: 'INVITES', value: invites+' frens', color: '#9945FF' },
+  ];
+
+  stats.forEach((st, i) => {
+    const x = 380, y = 100 + i * 72;
+    // Card bg
+    ctx.fillStyle = 'rgba(255,255,255,0.03)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(x, y, 232, 56); ctx.fill(); ctx.stroke();
+    // Left color accent
+    ctx.fillStyle = st.color; ctx.fillRect(x, y, 2, 56);
+    // Label
+    ctx.font = '10px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.fillText(st.label, x+12, y+18);
+    // Value
+    ctx.font = 'bold 20px "Arial Black", sans-serif';
+    ctx.fillStyle = st.color;
+    ctx.fillText(st.value, x+12, y+42);
+  });
+
+  // Bottom bar
+  ctx.fillStyle = 'rgba(0,255,136,0.04)';
+  ctx.fillRect(0, H-52, W, 52);
+  ctx.strokeStyle = 'rgba(0,255,136,0.12)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, H-52); ctx.lineTo(W, H-52); ctx.stroke();
+
+  // CTA text
+  ctx.font = '12px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillText('Last click before 00:00.000 wins 100 SOL  •  Ends Oct 10 2026', 24, H-30);
+  ctx.font = '11px monospace'; ctx.fillStyle = 'rgba(0,255,136,0.5)';
+  ctx.fillText('t.me/xDegenDuck100Bot', 24, H-12);
+
+  // Watermark duck
+  ctx.font = '80px serif'; ctx.globalAlpha = 0.04;
+  ctx.fillStyle = '#fff'; ctx.fillText('🦆', W-110, H-10);
+  ctx.globalAlpha = 1;
+
+  // ── Share the image ──
+  try {
+    canvas.toBlob(async blob => {
+      if (!blob) { fallbackShare(); return; }
+      // Try Web Share API with image
+      if (navigator.share && navigator.canShare) {
+        const file = new File([blob], 'degen-card.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: '🦆 $DEGEN 100 SOL Button',
+              text: `My best click: ${best} | Rank: ${rank}\nLast click wins 100 SOL! ${link}`
+            });
+            return;
+          } catch(e) {}
+        }
+      }
+      // Fallback: download the image
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'degen-card.png'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('📸 Card saved! Share it anywhere 🦆');
+      // Also open share text
+      setTimeout(() => {
+        tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`🦆 $DEGEN 100 SOL Button\n⏱ Best: ${best} | Rank: ${rank}\nLast click wins 100 SOL!\n${link}`)}`);
+      }, 1000);
+    }, 'image/png');
+  } catch(e) { fallbackShare(); }
+
+  function fallbackShare() {
+    tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`🦆 $DEGEN 100 SOL Button\n⏱ Best: ${best} | Rank: ${rank}\n🔥 Streak: ${streak}d | 👥 ${invites} invites\nLast click wins 100 SOL!\n${link}`)}`);
+  }
+}
 
 function buyTries(n,s,e) { openLink('https://t.me/xDegenDuck100Bot?start=buy'); showToast(`${e} Opening payment for ${n} tries (${s} ⭐)`); }
 
