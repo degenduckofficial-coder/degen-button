@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🦆 $DEGEN — 100 SOL Button</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--neon:#00ff88;--gold:#ffd700;--hot:#ff2d6b;--sol:#9945FF;--soon:#ff8c00;--bg:#020209;--card:#07071a;--card2:#0a0a1e;--border:rgba(0,255,136,0.07);--danger:#ff1a1a;--warn:#ffaa00}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:'Space Mono',monospace;overflow-x:hidden;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-grid{position:absolute;inset:-10%;background-image:linear-gradient(rgba(0,255,136,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.015) 1px,transparent 1px);background-size:54px 54px;animation:bgD 22s linear infinite}
+@keyframes bgD{from{background-position:0 0}to{background-position:54px 54px}}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.o1{width:500px;height:500px;top:-140px;left:-140px;background:rgba(153,69,255,0.05);animation:op 9s ease-in-out infinite}
+.o2{width:380px;height:380px;bottom:-80px;right:-80px;background:rgba(255,45,107,0.045);animation:op 9s ease-in-out infinite 4.5s}
+.o3{width:260px;height:260px;top:42%;left:50%;transform:translate(-50%,-50%);background:rgba(255,215,0,0.02);animation:op3 9s ease-in-out infinite 2s}
+@keyframes op{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes op3{0%,100%{opacity:.55;transform:translate(-50%,-50%)scale(1)}50%{opacity:1;transform:translate(-50%,-50%)scale(1.22)}}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:70px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:rgba(2,2,9,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:80}
+.logo{font-family:'Black Han Sans';font-size:1.1rem;color:var(--neon);text-shadow:0 0 16px rgba(0,255,136,.5)}
+.logo em{color:var(--hot);font-style:normal}
+.hdr-r{display:flex;align-items:center;gap:.55rem}
+.sync{display:flex;align-items:center;gap:.28rem;font-size:.46rem;letter-spacing:.08em}
+.sync-pip{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .4s,box-shadow .4s}
+.sync-pip.live{background:var(--neon);box-shadow:0 0 6px var(--neon)}
+.sync-lbl{color:rgba(255,255,255,.18)}
+.sync-lbl.live{color:var(--neon)}
+.hdr-date{font-family:'Bebas Neue';font-size:.82rem;letter-spacing:.12em;color:rgba(255,255,255,.22)}
+.screen{display:none;flex-direction:column}.screen.active{display:flex}
+.prize{text-align:center;padding:.85rem 1rem .75rem;background:linear-gradient(150deg,rgba(255,215,0,.045),rgba(153,69,255,.045));border-bottom:1px solid rgba(255,215,0,.07)}
+.p-eye{font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:.28rem}
+.p-num{font-family:'Black Han Sans';font-size:clamp(2.8rem,13vw,5.5rem);line-height:.88;color:var(--gold);animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 35px rgba(255,215,0,.35)}50%{text-shadow:0 0 70px rgba(255,215,0,.8)}}
+.p-sol{font-family:'Bebas Neue';font-size:1.25rem;letter-spacing:.24em;color:var(--sol)}
+.p-chip{display:inline-flex;align-items:center;gap:.3rem;margin-top:.5rem;background:rgba(255,45,107,.07);border:1px solid rgba(255,45,107,.18);padding:.18rem .65rem;font-size:.52rem;letter-spacing:.14em;color:var(--hot)}
+.banner{height:34px;overflow:hidden;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center}
+.banner-track{display:flex;align-items:center;white-space:nowrap}
+.bi{display:inline-flex;align-items:center;gap:.38rem;padding:0 1.1rem;font-size:.56rem;letter-spacing:.06em;border-right:1px solid rgba(255,255,255,.05);flex-shrink:0;color:rgba(255,255,255,.3)}
+.bi.you{color:var(--gold)}
+.bs{animation:bScroll 16s linear infinite}
+@keyframes bScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tz{display:flex;flex-direction:column;align-items:center;padding:.9rem 1rem .5rem}
+.tz-lbl{font-size:.48rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:.75rem;text-align:center;line-height:1.5}
+.rw{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+.rsvg{position:absolute;inset:0;transform:rotate(-90deg);overflow:visible}
+.rt{fill:none;stroke:rgba(255,255,255,.03);stroke-width:7}
+.rf{fill:none;stroke-width:7;stroke-linecap:square;transition:stroke .5s}
+.rdeco{position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(255,215,0,.065);animation:spin 14s linear infinite}
+.rdeco::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(255,215,0,.25);animation:spin 5s linear infinite reverse}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.rpulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--danger);opacity:0;pointer-events:none}
+.rpulse.on{animation:rpa .7s ease-out infinite}
+@keyframes rpa{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.17);opacity:0}}
+.tf{width:168px;height:168px;border-radius:50%;background:radial-gradient(circle at 40% 34%,rgba(12,12,36,.97),rgba(2,2,9,.99));border:1px solid rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:inset 0 2px 20px rgba(0,0,0,.7)}
+.td{font-family:'Bebas Neue';font-size:3.4rem;letter-spacing:.04em;line-height:1;transition:color .5s}
+.td.safe{color:var(--neon);text-shadow:0 0 20px rgba(0,255,136,.48)}
+.td.warn{color:var(--warn);text-shadow:0 0 20px rgba(255,170,0,.55)}
+.td.danger{color:var(--danger);text-shadow:0 0 26px rgba(255,26,26,.85);animation:tshk .1s ease-in-out infinite}
+@keyframes tshk{0%,100%{transform:translateX(0)}33%{transform:translateX(-2px)}66%{transform:translateX(2px)}}
+.tms{font-family:'Bebas Neue';font-size:1.25rem;letter-spacing:.06em;line-height:1;margin-top:-.08rem;transition:color .5s}
+.tms.safe{color:rgba(0,255,136,.38)}.tms.warn{color:rgba(255,170,0,.45)}.tms.danger{color:rgba(255,26,26,.55)}
+.tsub{font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.15);margin-top:.22rem}
+.tbar-wrap{width:100%;max-width:220px;height:3px;margin-top:.55rem;background:rgba(255,255,255,.03);overflow:hidden}
+.tbar{height:100%;transition:width .08s linear,background .5s}
+.lc{margin:.4rem 1rem .5rem;background:var(--card2);border:1px solid rgba(255,215,0,.09);padding:.62rem .9rem;display:flex;align-items:center;gap:.75rem;position:relative;overflow:hidden}
+.lc::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.lc-cr{font-size:1.35rem;flex-shrink:0;animation:crb 2.2s ease-in-out infinite}
+@keyframes crb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.lc-inf{flex:1;min-width:0}
+.lc-tag{font-size:.46rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+.lc-name{font-family:'Bebas Neue';font-size:.98rem;color:var(--gold);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-ago{font-size:.5rem;color:rgba(255,255,255,.18);margin-top:.1rem}
+.lc-bdg{flex-shrink:0;font-family:'Bebas Neue';font-size:.75rem;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.15);padding:.16rem .42rem;letter-spacing:.06em;color:var(--gold)}
+.az{padding:0 1rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.65rem}
+.tries-row{width:100%;background:var(--card);border:1px solid var(--border);padding:.6rem .92rem;display:flex;justify-content:space-between;align-items:center}
+.tr-l{display:flex;align-items:center;gap:.6rem}
+.tr-n{font-family:'Bebas Neue';font-size:1.9rem;color:var(--neon);text-shadow:0 0 10px rgba(0,255,136,.42);line-height:1}
+.tr-lbl{font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+.pips{display:flex;gap:.24rem}
+.pip{width:8px;height:8px;border-radius:50%;border:1px solid rgba(0,255,136,.18);transition:all .3s}
+.pip.on{background:var(--neon);border-color:var(--neon);box-shadow:0 0 7px var(--neon)}
+.pip.off{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.05)}
+.bstage{position:relative;display:flex;align-items:center;justify-content:center}
+.baura{position:absolute;width:182px;height:182px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.09),transparent 68%);animation:aura 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes aura{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.18);opacity:1}}
+.bo1{width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,215,0,.07);display:flex;align-items:center;justify-content:center;animation:spin 13s linear infinite;position:relative}
+.bo1::before{content:'';position:absolute;inset:-2px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(255,215,0,.28);animation:spin 5s linear infinite reverse}
+.bo2{width:146px;height:146px;border-radius:50%;border:1px solid rgba(255,45,107,.06);display:flex;align-items:center;justify-content:center;animation:spin 8s linear infinite reverse}
+.tbtn{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe44a,#d4940a 52%,#7a5100 88%);border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.07rem;box-shadow:0 0 24px rgba(255,215,0,.32),0 0 50px rgba(255,215,0,.1),inset 0 2px 8px rgba(255,255,255,.24),inset 0 -4px 14px rgba(0,0,0,.55);animation:btnb 3.2s ease-in-out infinite;transition:transform .07s,box-shadow .07s;position:relative;z-index:3}
+@keyframes btnb{0%,100%{transform:translateY(0)scale(1)}50%{transform:translateY(-5px)scale(1.015)}}
+.tbtn:active{transform:scale(.86)!important;animation:none!important;box-shadow:0 0 90px rgba(255,215,0,1),0 0 160px rgba(255,215,0,.38),inset 0 5px 18px rgba(0,0,0,.6)!important}
+.tbtn:disabled{filter:grayscale(.8)brightness(.4);cursor:not-allowed;animation:none;box-shadow:none}
+.bi2{font-size:1.9rem;line-height:1}.bt{font-family:'Black Han Sans';font-size:.76rem;color:rgba(0,0,0,.82);line-height:1;text-align:center}
+.bst{font-size:.35rem;letter-spacing:.14em;color:rgba(0,0,0,.46);text-transform:uppercase;margin-top:.08rem}
+.phint{font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.12);text-align:center;animation:ph 3.2s ease-in-out infinite}
+@keyframes ph{0%,100%{opacity:.12}50%{opacity:.52}}
+.ecd{margin:0 1rem .52rem;background:var(--card);border:1px solid var(--border);padding:.68rem .92rem}
+.ecd-lbl{font-size:.47rem;letter-spacing:.23em;text-transform:uppercase;color:rgba(255,255,255,.16);text-align:center;margin-bottom:.52rem}
+.ecd-g{display:grid;grid-template-columns:repeat(4,1fr);gap:.36rem}
+.ecu{background:var(--card2);border:1px solid rgba(255,255,255,.035);padding:.46rem .18rem;text-align:center}
+.ecn{font-family:'Bebas Neue';font-size:1.55rem;line-height:1;color:var(--neon)}
+.ecl{font-size:.38rem;letter-spacing:.14em;color:rgba(255,255,255,.17);text-transform:uppercase;margin-top:.08rem}
+.lbsec{padding:0 1rem .8rem}
+.lbhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
+.lbtitle{font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.lbtbl{display:flex;flex-direction:column;gap:.28rem}
+.lbrow{background:var(--card);border:1px solid rgba(255,255,255,.036);padding:.46rem .82rem;display:flex;align-items:center;gap:.6rem;position:relative;overflow:hidden}
+.lbrow::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px}
+.lbrow.r1{border-color:rgba(255,215,0,.2);background:rgba(255,215,0,.025)}.lbrow.r1::before{background:var(--gold)}
+.lbrow.r2::before{background:#c0c0c0}.lbrow.r3::before{background:#cd7f32}
+.lbrow.rme{border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.02)}.lbrow.rme::before{background:var(--neon)}
+.lb-pos{font-family:'Bebas Neue';font-size:1rem;color:rgba(255,255,255,.16);width:18px;flex-shrink:0}
+.lb-pos.g{color:var(--gold)}.lb-pos.s{color:#c0c0c0}.lb-pos.b{color:#cd7f32}
+.lb-av{font-size:.88rem;flex-shrink:0}.lb-id{flex:1;font-size:.58rem;color:rgba(255,255,255,.42)}
+.lb-time{font-family:'Bebas Neue';font-size:.85rem;flex-shrink:0}
+.lb-time.close{color:var(--neon)}.lb-time.mid{color:var(--warn)}.lb-time.far{color:rgba(255,255,255,.3)}
+.ew{padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.earn-h{font-family:'Black Han Sans';font-size:1.8rem;line-height:1}
+.earn-h span{color:var(--neon)}
+.earn-sub{font-size:.59rem;color:rgba(255,255,255,.26);line-height:1.55;margin-top:.2rem}
+.estat{background:var(--card);border:1px solid var(--border);padding:.7rem .92rem;display:flex;justify-content:space-between;align-items:center}
+.estat-n{font-family:'Bebas Neue';font-size:2rem;color:var(--neon);line-height:1}
+.slbl{font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.16);padding-bottom:.3rem}
+.tlist{display:flex;flex-direction:column;gap:.36rem}
+.tc{background:var(--card);border:1px solid rgba(255,255,255,.045);padding:.76rem .92rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:border-color .2s;position:relative;overflow:hidden}
+.tc.done{border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.022);cursor:default}
+.tc.soon{cursor:default;opacity:.62}
+.tc-i{font-size:1.42rem;flex-shrink:0}.tc-b{flex:1;min-width:0}
+.tc-n{font-family:'Bebas Neue';font-size:.94rem;letter-spacing:.05em;line-height:1}
+.tc-d{font-size:.55rem;color:rgba(255,255,255,.24);margin-top:.17rem;line-height:1.34}
+.tc-rw{font-family:'Bebas Neue';font-size:.96rem;color:var(--gold)}
+.tc-done{font-size:.56rem;color:var(--neon);letter-spacing:.1em;text-transform:uppercase}
+.tc-soon{font-size:.51rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soon);background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.2);padding:.17rem .4rem}
+.daily-c{background:rgba(255,215,0,.022);border:1px solid rgba(255,215,0,.11);padding:.76rem .92rem;display:flex;align-items:center;gap:.72rem;cursor:pointer}
+.daily-c.done{opacity:.5;cursor:default}
+.dc-rw{font-family:'Bebas Neue';font-size:.92rem;color:var(--gold);flex-shrink:0}
+.max-note{background:rgba(255,45,107,.05);border:1px solid rgba(255,45,107,.16);padding:.62rem .82rem;font-size:.58rem;color:rgba(255,255,255,.36);line-height:1.55}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(2,2,9,.97);backdrop-filter:blur(26px);border-top:1px solid var(--border);display:flex;z-index:90}
+.nb{flex:1;padding:.68rem .4rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;background:none;border:none;color:rgba(255,255,255,.2);transition:color .2s;font-size:.95rem}
+.nb span{font-family:'Space Mono';font-size:.42rem;letter-spacing:.1em;text-transform:uppercase}
+.nb.active{color:var(--neon)}
+.modal-bg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.86);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.msheet{background:var(--card);border:1px solid var(--border);border-bottom:none;width:100%;max-width:480px;padding:1.4rem 1.1rem 2.1rem;transform:translateY(20px);transition:transform .3s}
+.modal-bg.on .msheet{transform:translateY(0)}
+.mt{font-family:'Black Han Sans';font-size:1.7rem;margin-bottom:.26rem}
+.mb{font-size:.62rem;color:rgba(255,255,255,.28);line-height:1.55;margin-bottom:1.05rem}
+.mbtns{display:flex;flex-direction:column;gap:.4rem}
+.mbtn{padding:.76rem 1rem;border:none;font-family:'Bebas Neue';font-size:1rem;letter-spacing:.08em}
+.mbtn.p{background:var(--neon);color:#000}.mbtn.s{background:rgba(255,255,255,.04);color:rgba(255,255,255,.36);border:1px solid rgba(255,255,255,.07)}
+.vms{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.5rem}
+.vsn{width:20px;height:20px;border-radius:50%;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);display:flex;align-items:center;justify-content:center;font-size:.52rem;color:var(--neon);flex-shrink:0}
+.vst{font-size:.6rem;color:rgba(255,255,255,.36);line-height:1.4;padding-top:2px}
+.toast{position:fixed;top:58px;left:50%;transform:translateX(-50%) translateY(-12px);background:var(--card);border:1px solid var(--neon);padding:.46rem 1.05rem;font-size:.64rem;color:var(--neon);letter-spacing:.07em;z-index:500;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;text-align:center;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.pflash{position:fixed;inset:0;z-index:200;background:rgba(255,215,0,.08);pointer-events:none;opacity:0;transition:opacity .08s}
+.pflash.pop{opacity:1}
+.ftxt{position:fixed;pointer-events:none;z-index:450;font-family:'Bebas Neue';font-size:1.8rem;color:var(--gold);text-shadow:0 0 18px var(--gold);animation:fup .8s ease forwards}
+@keyframes fup{0%{opacity:1;transform:translateY(0)scale(1)}100%{opacity:0;transform:translateY(-68px)scale(1.28)}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-grid"></div><div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div></div>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="logo">🦆 $<em>DEGEN</em></div>
+  <div class="hdr-r">
+    <div class="sync"><div class="sync-pip" id="syncPip"></div><span class="sync-lbl" id="syncLbl">SYNCING</span></div>
+    <div class="hdr-date">OCT 10 2026</div>
+  </div>
+</header>
+
+<!-- GAME -->
+<div class="screen active" id="s-game">
+  <div class="prize">
+    <div class="p-eye">🏆 LAST-TO-CLICK CONTEST • $DEGEN</div>
+    <div class="p-num">100</div>
+    <div class="p-sol">◎ SOL PRIZE</div>
+    <div class="p-chip">LAST CLICK BEFORE 00:00.000 WINS</div>
+  </div>
+  <div class="banner"><div class="banner-track" id="bannerTrack"></div></div>
+  <div class="tz">
+    <div class="tz-lbl">SHARED TIMER — EVERY CLICK RESETS IT<br>BE THE LAST CLICK BEFORE 00:00.000</div>
+    <div class="rw">
+      <svg class="rsvg" viewBox="0 0 220 220">
+        <circle class="rt" cx="110" cy="110" r="102"/>
+        <circle class="rf" id="ringF" cx="110" cy="110" r="102" stroke-dasharray="640.9" stroke-dashoffset="0" stroke="var(--neon)"/>
+      </svg>
+      <div class="rdeco"></div>
+      <div class="rpulse" id="rPulse"></div>
+      <div class="tf">
+        <div class="td safe" id="tDig">05:00</div>
+        <div class="tms safe" id="tMs">.00</div>
+        <div class="tsub" id="tSub">patience wins 100 SOL</div>
+      </div>
+    </div>
+    <div class="tbar-wrap"><div class="tbar" id="tBar" style="width:100%;background:var(--neon)"></div></div>
+  </div>
+  <div class="lc">
+    <div class="lc-cr">👑</div>
+    <div class="lc-inf">
+      <div class="lc-tag">CURRENT LAST CLICKER</div>
+      <div class="lc-name" id="lcN">🌍 Anonymous Duck</div>
+      <div class="lc-ago" id="lcA">clicked just now</div>
+    </div>
+    <div class="lc-bdg" id="lcB">LEADING</div>
+  </div>
+  <div class="az">
+    <div class="tries-row">
+      <div class="tr-l">
+        <div><div class="tr-lbl">TRIES LEFT</div><div class="tr-n" id="trN">4</div></div>
+        <div class="pips" id="pips"></div>
+      </div>
+      <div style="text-align:right;font-size:.52rem;color:rgba(255,215,0,.32)">Click when<br>timer is lowest</div>
+    </div>
+    <div class="bstage">
+      <div class="baura"></div>
+      <div class="bo1"><div class="bo2">
+        <button class="tbtn" id="mainBtn" onclick="humanClick(event)">
+          <div class="bi2">🦆</div>
+          <div class="bt">CLICK<br>TO RESET</div>
+          <div class="bst">100 SOL prize</div>
+        </button>
+      </div></div>
+    </div>
+    <div class="phint" id="pHint">wait… patience wins 100 SOL</div>
+  </div>
+  <div class="ecd">
+    <div class="ecd-lbl">📅 EVENT ENDS OCTOBER 10 2026</div>
+    <div class="ecd-g">
+      <div class="ecu"><div class="ecn" id="evD">--</div><div class="ecl">Days</div></div>
+      <div class="ecu"><div class="ecn" id="evH">--</div><div class="ecl">Hours</div></div>
+      <div class="ecu"><div class="ecn" id="evM">--</div><div class="ecl">Mins</div></div>
+      <div class="ecu"><div class="ecn" id="evS">--</div><div class="ecl">Secs</div></div>
+    </div>
+  </div>
+  <div class="lbsec">
+    <div class="lbhdr">
+      <div class="lbtitle">🏆 CLOSEST TO ZERO</div>
+      <div style="font-size:.46rem;color:rgba(255,215,0,.35)">Live Leaderboard</div>
+    </div>
+    <div class="lbtbl" id="lbTbl"><div style="padding:1rem;text-align:center;color:rgba(255,255,255,.3);font-size:.6rem">Loading…</div></div>
+  </div>
+</div>
+
+<!-- TRIES -->
+<div class="screen" id="s-earn">
+<div class="ew">
+  <div>
+    <div class="earn-h">EARN MORE <span>TRIES</span></div>
+    <div class="earn-sub">Complete tasks to get more attempts.</div>
+  </div>
+  <div id="statsBox"><div style="background:var(--card);border:1px solid var(--border);padding:.7rem;font-size:.58rem;color:rgba(255,255,255,.2);text-align:center">Loading your stats… 🦆</div></div>
+  <button onclick="manualRefresh()" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:.46rem;font-family:'Bebas Neue';font-size:.8rem;letter-spacing:.08em;color:rgba(255,255,255,.3)">↻ REFRESH MY STATS</button>
+  <div class="estat">
+    <div><div style="font-size:.47rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.18)">TRIES REMAINING</div><div class="estat-n" id="eTrN">4</div></div>
+    <div style="text-align:right;font-size:.55rem;color:rgba(255,215,0,.38)">MAX BONUS<br><span style="font-family:'Bebas Neue';font-size:1.1rem;color:var(--gold)">+7 TRIES</span></div>
+  </div>
+  <div class="max-note">⚠️ After all tasks done and tries used, daily share (+1/day) is the only way to earn more.</div>
+  <div><div class="slbl">// REQUIRED TO PLAY</div><div class="tlist" id="reqList"></div></div>
+  <div><div class="slbl">// BONUS TASKS</div><div class="tlist" id="bonusList"></div></div>
+  <div>
+    <div class="slbl">// DAILY</div>
+    <div class="daily-c" id="dailyCard">
+      <div class="tc-i">📤</div>
+      <div class="tc-b"><div class="tc-n">Daily Share</div><div class="tc-d">Share once per day for +1 try</div></div>
+      <div class="dc-rw" id="dailyBadge">+1 TRY</div>
+    </div>
+  </div>
+  <div>
+    <div class="slbl">// BUY TRIES WITH ⭐ STARS</div>
+    <div style="background:linear-gradient(135deg,rgba(153,69,255,.08),rgba(255,215,0,.05));border:1px solid rgba(153,69,255,.22);padding:.85rem .92rem;display:flex;flex-direction:column;gap:.36rem">
+      <button onclick="buyTries(5,50,'⚡')" style="background:rgba(153,69,255,.12);border:1px solid rgba(153,69,255,.28);padding:.62rem .85rem;display:flex;justify-content:space-between;align-items:center;color:#fff;width:100%"><span style="font-family:'Bebas Neue';font-size:.95rem">⚡ 5 TRIES</span><span style="font-family:'Bebas Neue';color:var(--sol)">50 ⭐</span></button>
+      <button onclick="buyTries(10,90,'🔥')" style="background:rgba(153,69,255,.12);border:1px solid rgba(153,69,255,.28);padding:.62rem .85rem;display:flex;justify-content:space-between;align-items:center;color:#fff;width:100%"><span style="font-family:'Bebas Neue';font-size:.95rem">🔥 10 TRIES</span><span style="font-family:'Bebas Neue';color:var(--sol)">90 ⭐</span></button>
+      <button onclick="buyTries(20,160,'💎')" style="background:rgba(153,69,255,.12);border:1px solid rgba(153,69,255,.28);padding:.62rem .85rem;display:flex;justify-content:space-between;align-items:center;color:#fff;width:100%"><span style="font-family:'Bebas Neue';font-size:.95rem">💎 20 TRIES</span><span style="font-family:'Bebas Neue';color:var(--sol)">160 ⭐</span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RULES -->
+<div class="screen" id="s-rules">
+<div style="padding:1rem;display:flex;flex-direction:column;gap:.75rem">
+  <div style="font-family:'Black Han Sans';font-size:1.8rem">THE <span style="color:var(--neon)">RULES</span></div>
+
+  <div style="background:var(--card);border:1px solid var(--border);padding:1rem;font-size:.62rem;color:rgba(255,255,255,.38);line-height:2">
+    🥇 Last click before 00:00.000 → <strong style="color:var(--gold)">100 SOL</strong><br>
+    🥈 2nd last click → <strong style="color:#c0c0c0">10 SOL</strong><br>
+    🥉 3rd last click → <strong style="color:#cd7f32">5 SOL</strong><br>
+    🏅 Top referrer on Oct 10 → <strong style="color:var(--gold)">5 SOL</strong>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);padding:1rem;font-size:.62rem;color:rgba(255,255,255,.38);line-height:2">
+    ⏱ Every click resets the shared 5-minute timer<br>
+    👥 Join @xDegenDuck on Telegram — required to play<br>
+    ⚔️ Build a squad of 4 — if any member wins, the rest each get 3%<br>
+    🔥 Daily streak — bonus tries at 3, 7, 14 and 30 day milestones<br>
+    👥 Invite friends — +1 try per successful referral<br>
+    💎 Buy extra tries with ⭐ Telegram Stars via the bot<br>
+    📤 Share daily — +1 try per day<br>
+    🏆 Top referrer prize paid out on October 10, 2026<br>
+    📅 Event ends October 10, 2026<br>
+    🚫 One account per person — no bots or multi-accounts
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);padding:1rem;font-size:.62rem;color:rgba(255,255,255,.38);line-height:2">
+    💰 <strong style="color:var(--neon)">Prize Pool</strong><br>
+    🥇 100 SOL — Last clicker<br>
+    🥈 10 SOL — 2nd last clicker<br>
+    🥉 5 SOL — 3rd last clicker<br>
+    🏅 5 SOL — Top referrer (Oct 10)<br>
+    ⚔️ ~3 SOL each — Squad members if teammate wins
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);padding:1rem;font-size:.6rem;color:rgba(255,255,255,.3);line-height:1.8">
+    📢 <a href="https://t.me/xDegenDuck" style="color:var(--neon);text-decoration:none">@xDegenDuck</a> — Community<br>
+    🤖 <a href="https://t.me/xDegenDuck100Bot" style="color:var(--neon);text-decoration:none">@xDegenDuck100Bot</a> — Game Bot
+  </div>
+</div>
+</div>
+
+</div><!-- /wrap -->
+
+<nav class="bnav">
+  <button class="nb active" id="nb-game" onclick="go('game')">🦆<span>Button</span></button>
+  <button class="nb" id="nb-earn" onclick="go('earn')">⚡<span>Tries</span></button>
+  <button class="nb" id="nb-rules" onclick="go('rules')">📋<span>Rules</span></button>
+</nav>
+
+<div class="modal-bg" id="noTryMod">
+  <div class="msheet">
+    <div class="mt">No Tries Left 😤</div>
+    <div class="mb">Earn more by completing tasks, inviting friends, daily streak, or buying with ⭐ Stars.</div>
+    <div class="mbtns">
+      <button class="mbtn p" onclick="closeMod('noTryMod');go('earn')">Earn More Tries</button>
+      <button class="mbtn s" onclick="closeMod('noTryMod')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="vmMod">
+  <div class="msheet">
+    <div style="font-size:2rem;margin-bottom:.4rem" id="vmIc">✅</div>
+    <div class="mt" id="vmTt">Task</div>
+    <div class="mb" id="vmD"></div>
+    <div id="vmSteps" style="margin-bottom:1rem"></div>
+    <div class="mbtns">
+      <button class="mbtn p" id="vmOpenBtn" style="display:none">Open →</button>
+      <button class="mbtn p" id="vmConfBtn" style="display:none" onclick="confirmTask()">✓ I've Done It</button>
+      <button class="mbtn s" onclick="closeMod('vmMod')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="pflash" id="pflash"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════ */
+const API   = 'https://degenbot-production-5223.up.railway.app';
+const GMAX  = 300000;
+const DNGR  = 60000;
+const WARN  = 120000;
+const VFLR  = 222000; // 3:42 visual floor
+const KEY   = 'dg13';
+const EEND  = new Date('2026-10-10T23:59:59Z');
+
+/* ═══════════════════════════════════════
+   STATE — loaded before everything
+═══════════════════════════════════════ */
+let S = { tries:4, done:[], daily:null, anon:null, best:null, tgId:null, isLeader:false };
+
+function saveS() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function loadS() {
+  try {
+    // Load current key
+    const r = localStorage.getItem(KEY);
+    if (r) { Object.assign(S, JSON.parse(r)); return; }
+    // Migrate old saves
+    for (const k of ['degen100_v13','degen100_v12','degen100_v11','degen100_v10','degen100_v9']) {
+      const old = localStorage.getItem(k);
+      if (old) {
+        try {
+          const p = JSON.parse(old);
+          S.done  = p.done  || [];
+          S.anon  = p.anonId || p.anon || null;
+          S.best  = p.myBestMs || p.best || null;
+          S.tgId  = p.tgId  || null;
+          S.daily = p.dailyDate || p.daily || null;
+          saveS();
+        } catch(e) {}
+        break;
+      }
+    }
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════
+   TELEGRAM — after S loaded
+═══════════════════════════════════════ */
+const tg = window.Telegram?.WebApp;
+try { if (tg) { tg.expand(); tg.ready(); } } catch(e) {}
+
+/* ═══════════════════════════════════════
+   PLAYER IDENTITY
+   Must run AFTER loadS() so S.tgId exists
+═══════════════════════════════════════ */
+let TG_ID   = null; // The single source of truth for tgId
+let TG_USER = null;
+
+function initTgId() {
+  // 1. Telegram WebApp user object
+  try {
+    const u = tg?.initDataUnsafe?.user;
+    if (u?.id) { TG_ID=Number(u.id); TG_USER=u; S.tgId=TG_ID; saveS(); return; }
+  } catch(e) {}
+
+  // 2. startapp parameter — bot embeds uid in URL as tgWebAppStartParam
+  // Telegram passes this reliably via tg.initDataUnsafe.start_param
+  try {
+    const sp = tg?.initDataUnsafe?.start_param || '';
+    if (sp.startsWith('uid')) {
+      const id = parseInt(sp.replace('uid',''));
+      if (id && !isNaN(id)) { TG_ID=id; S.tgId=TG_ID; saveS(); return; }
+    }
+  } catch(e) {}
+
+  // 3. Parse tg.initData string for both start_param and user
+  try {
+    const raw = tg?.initData;
+    if (raw) {
+      const p = new URLSearchParams(raw);
+      const sp = p.get('start_param') || '';
+      if (sp.startsWith('uid')) {
+        const id = parseInt(sp.replace('uid',''));
+        if (id && !isNaN(id)) { TG_ID=id; S.tgId=TG_ID; saveS(); return; }
+      }
+      const us = p.get('user');
+      if (us) {
+        const u = JSON.parse(decodeURIComponent(us));
+        if (u?.id) { TG_ID=Number(u.id); TG_USER=u; S.tgId=TG_ID; saveS(); return; }
+      }
+    }
+  } catch(e) {}
+
+  // 4. Restore from previous session in localStorage
+  if (S.tgId) { TG_ID=Number(S.tgId); }
+}
+
+/* ═══════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════ */
+function openLink(url) {
+  if (!url) return;
+  try {
+    if ((url.includes('t.me/') || url.includes('telegram.me/')) && tg?.openTelegramLink) {
+      tg.openTelegramLink(url); return;
+    }
+    if (tg?.openLink) { tg.openLink(url, {try_instant_view:false}); return; }
+  } catch(e) {}
+  window.open(url, '_blank');
+}
+
+function anon() {
+  if (!S.anon) { S.anon = 'Duck #'+(1000+Math.floor(Math.random()*8000)); saveS(); }
+  return S.anon;
+}
+
+let toastTmr;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTmr);
+  toastTmr = setTimeout(() => el.classList.remove('on'), 3200);
+}
+
+function closeMod(id) { document.getElementById(id)?.classList.remove('on'); }
+
+function fmt(ms) {
+  if (ms == null) return '--:--.--';
+  const m=Math.floor(ms/60000), s=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10);
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+}
+
+function tCls(ms) { return ms < DNGR ? 'close' : ms < WARN ? 'mid' : 'far'; }
+
+const AVS = ['🦆','🐸','🦁','🐯','🦊','🐺','🦅','🐬','🦄','🐉','🦋','🦩'];
+const rAv = () => AVS[Math.floor(Math.random()*AVS.length)];
+const FLAGS = ['🇺🇸','🇬🇧','🇩🇪','🇯🇵','🇰🇷','🇧🇷','🇮🇳','🇳🇬','🇦🇺','🇫🇷','🇨🇦','🇸🇬','🇵🇭','🇻🇳','🇿🇦','🇦🇪','🇹🇷','🇮🇹','🇪🇸','🇲🇽'];
+const rFlag = () => FLAGS[Math.floor(Math.random()*FLAGS.length)];
+const BOTS = ['Duck #3344','Duck #7712','Duck #2291','Duck #5503','Duck #8819','Duck #1147','Duck #6632','Duck #4478','Duck #9021','Duck #3307','Duck #1892','Duck #6104','Duck #8823','Duck #2567','Duck #4491','Duck #7731','Duck #3318','Duck #9954','Duck #1203','Duck #5577'];
+const rBot = () => BOTS[Math.floor(Math.random()*BOTS.length)];
+
+/* ═══════════════════════════════════════
+   PLAYER DATA FROM SERVER
+═══════════════════════════════════════ */
+let playerData   = null;
+let lastFetch    = 0;
+
+async function fetchPlayer(force = false) {
+  if (!TG_ID) return;
+  const now = Date.now();
+  if (!force && now - lastFetch < 20000) return; // throttle
+  lastFetch = now;
+  try {
+    const r = await fetch(`${API}/api/game/me/${TG_ID}`, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d.exists) return;
+
+    playerData = d;
+
+    // *** KEY FIX: Only update tries if server has different value
+    // Server is authoritative — always sync
+    S.tries = d.triesRemaining;
+
+    if (d.bestClickMs != null) S.best = d.bestClickMs;
+    if (d.joinedGroup && !S.done.includes('join_tg')) S.done.push('join_tg');
+    // Tell server we joined if it doesn't know
+    if (S.done.includes('join_tg') && !d.joinedGroup) {
+      fetch(`${API}/api/game/joined-group`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({telegramId: TG_ID})
+      }).catch(()=>{});
+    }
+    saveS();
+    updateTriesUI();
+    renderStats();
+    renderTasks();
+  } catch(e) { console.warn('fetchPlayer:', e.message); }
+}
+
+async function manualRefresh() {
+  lastFetch = 0;
+  showToast('Refreshing…');
+  await fetchPlayer(true);
+  showToast('Stats refreshed! 🦆');
+}
+
+function renderStats() {
+  const el = document.getElementById('statsBox');
+  if (!el) return;
+
+  if (!playerData || !TG_ID) {
+    el.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);padding:.7rem;font-size:.58rem;color:rgba(255,255,255,.3);text-align:center">
+      ${TG_ID ? 'Loading your stats…' : '⚠️ Open via @xDegenDuck100Bot to see stats'}
+    </div>`;
+    return;
+  }
+
+  const se = d => d>=30?'🔥🔥🔥':d>=14?'🔥🔥':d>=7?'🔥':d>=3?'⚡':'✨';
+  const rStr = playerData.rank
+    ? (playerData.rank<=3 ? ['🥇','🥈','🥉'][playerData.rank-1] : `#${playerData.rank}`)
+    : 'Unranked';
+  const inv = playerData.inviteLink || '';
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.5rem">
+      <div style="background:var(--card2);border:1px solid var(--border);padding:.52rem .7rem">
+        <div style="font-size:.44rem;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:.15rem">Best Click</div>
+        <div style="font-family:'Bebas Neue';font-size:1.05rem;color:var(--neon)">${playerData.bestClickFmt||'--:--.--'}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);padding:.52rem .7rem">
+        <div style="font-size:.44rem;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:.15rem">Rank</div>
+        <div style="font-family:'Bebas Neue';font-size:1.05rem;color:var(--gold)">${rStr}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);padding:.52rem .7rem">
+        <div style="font-size:.44rem;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:.15rem">Streak</div>
+        <div style="font-family:'Bebas Neue';font-size:1.05rem;color:var(--hot)">${playerData.streakDays||0}d ${se(playerData.streakDays||0)}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);padding:.52rem .7rem">
+        <div style="font-size:.44rem;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:.15rem">Invites</div>
+        <div style="font-family:'Bebas Neue';font-size:1.05rem;color:var(--sol)">${playerData.referralCount||0} friends</div>
+      </div>
+    </div>
+    ${inv ? `
+    <div style="background:rgba(153,69,255,.07);border:1px solid rgba(153,69,255,.18);padding:.55rem .7rem;margin-bottom:.4rem">
+      <div style="font-size:.46rem;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:.2rem">Your Invite Link</div>
+      <div style="font-size:.56rem;color:var(--sol);word-break:break-all">${inv}</div>
+    </div>
+    <button onclick="shareInvite()" style="width:100%;background:rgba(153,69,255,.15);border:1px solid rgba(153,69,255,.3);padding:.58rem;font-family:'Bebas Neue';font-size:.88rem;letter-spacing:.08em;color:var(--sol);margin-bottom:.4rem">
+      👥 SHARE INVITE LINK (+1 TRY)
+    </button>` : ''}
+    <button onclick="shareCard()" style="width:100%;background:rgba(0,255,136,.07);border:1px solid rgba(0,255,136,.18);padding:.58rem;font-family:'Bebas Neue';font-size:.88rem;letter-spacing:.08em;color:var(--neon)">
+      📤 SHARE MY CLICK CARD
+    </button>`;
+}
+
+function shareInvite() {
+  const link = playerData?.inviteLink; if (!link) return;
+  const msg = `🦆 Join the $DEGEN 100 SOL Button!\nLast click before 00:00.000 wins 100 SOL!\n${link}`;
+  openLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`);
+}
+
+async function shareCard() {
+  if (!TG_ID) { showToast('Open via @xDegenDuck100Bot'); return; }
+  if (!playerData?.bestClickMs && !S.best) { showToast('🦆 Click the button first!'); return; }
+  try {
+    showToast('📤 Sending card…');
+    const r = await fetch(`${API}/api/game/sharecard`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({telegramId: TG_ID}),
+      signal: AbortSignal.timeout(8000)
+    });
+    const d = await r.json();
+    showToast(d.success ? '✅ Card sent! Check your bot DM 🦆' : '⚠️ Could not send. Try again.');
+  } catch(e) { showToast('⚠️ Could not send. Try again.'); }
+}
+
+function buyTries(n,s,e) { openLink('https://t.me/xDegenDuck100Bot?start=buy'); showToast(`${e} Opening payment for ${n} tries (${s} ⭐)`); }
+
+/* ═══════════════════════════════════════
+   TRIES UI
+═══════════════════════════════════════ */
+function updateTriesUI() {
+  const t = S.tries;
+  document.querySelectorAll('#trN,#eTrN').forEach(el => { if(el) el.textContent = t; });
+  const pp = document.getElementById('pips');
+  if (pp) { pp.innerHTML=''; for(let i=0;i<4;i++){const p=document.createElement('div');p.className=`pip ${i<Math.min(t,4)?'on':'off'}`;pp.appendChild(p);} }
+  const btn = document.getElementById('mainBtn');
+  if (btn && !gameOver) btn.disabled = t <= 0;
+}
+
+/* ═══════════════════════════════════════
+   TASKS
+═══════════════════════════════════════ */
+const REQ_TASKS = [{
+  id:'join_tg', icon:'✈️', name:'Join Telegram Group', reward:0,
+  desc:'Required to play. Join @xDegenDuck.',
+  url:'https://t.me/xDegenDuck', openLabel:'Open Telegram',
+  steps:['Tap "Open Telegram"','Join @xDegenDuck','Come back and tap Confirm']
+}];
+
+const BONUS_TASKS = [
+  {id:'follow_x',icon:'🐦',name:'Follow on X',reward:2,desc:'+2 tries.',url:'https://x.com/xdegenduck?s=21',openLabel:'Open X',steps:['Open X','Follow @xdegenduck','Confirm']},
+  {id:'retweet',icon:'🔁',name:'Retweet Our Post',reward:1,desc:'+1 try.',url:'https://x.com/xdegenduck?s=21',openLabel:'Open Post',steps:['Open Post','Retweet','Confirm']},
+  {id:'invite',icon:'👥',name:'Invite a Friend',reward:2,desc:'+2 tries.',url:null,openLabel:'Share',steps:['Tap Share','Friend joins @xDegenDuck','Confirm']},
+  {id:'buy_degen',icon:'💰',name:'Buy $DEGEN Token',reward:2,desc:'Coming soon.',url:null,comingSoon:true,steps:[]},
+  {id:'trade_vol',icon:'📈',name:'Trade $50+ Volume',reward:2,desc:'Coming soon.',url:null,comingSoon:true,steps:[]},
+];
+
+let pendingTask = null;
+let vmOpened    = false;
+
+function renderTasks() {
+  buildList(document.getElementById('reqList'), REQ_TASKS);
+  buildList(document.getElementById('bonusList'), BONUS_TASKS);
+  // Daily
+  const dc = document.getElementById('dailyCard');
+  if (dc) {
+    const today = new Date().toISOString().split('T')[0];
+    const done  = S.daily === today;
+    dc.classList.toggle('done', done);
+    dc.onclick  = done ? null : claimDaily;
+    const b = document.getElementById('dailyBadge');
+    if (b) b.textContent = done ? '✓ DONE' : '+1 TRY';
+  }
+}
+
+function buildList(el, tasks) {
+  if (!el) return; el.innerHTML = '';
+  const tgOk = S.done.includes('join_tg');
+  tasks.forEach(t => {
+    const done   = S.done.includes(t.id);
+    const locked = t.id !== 'join_tg' && !tgOk && !done;
+    const div = document.createElement('div');
+    div.className = `tc${done?' done':t.comingSoon?' soon':''}`;
+    div.innerHTML = `
+      <div class="tc-i">${t.icon}</div>
+      <div class="tc-b">
+        <div class="tc-n">${t.name}</div>
+        <div class="tc-d">${locked ? '🔒 Join Telegram first' : t.desc}</div>
+      </div>
+      <div style="flex-shrink:0;text-align:right">
+        ${done ? '<div class="tc-done">✓ Done</div>'
+          : t.comingSoon ? '<div class="tc-soon">🔜 SOON</div>'
+          : locked ? '<div style="font-size:.5rem;color:rgba(255,255,255,.2)">LOCKED</div>'
+          : `<div class="tc-rw">+${t.reward} ${t.reward===1?'TRY':'TRIES'}</div>`}
+      </div>`;
+    if (!done && !t.comingSoon && !locked) div.onclick = () => openVerify(t);
+    el.appendChild(div);
+  });
+}
+
+function openVerify(task) {
+  pendingTask = task; vmOpened = false;
+  document.getElementById('vmIc').textContent = task.icon;
+  document.getElementById('vmTt').textContent = task.name;
+  document.getElementById('vmD').textContent  = task.desc;
+  const steps = document.getElementById('vmSteps'); steps.innerHTML = '';
+  task.steps.forEach((s,i) => { const d=document.createElement('div');d.className='vms';d.innerHTML=`<div class="vsn">${i+1}</div><div class="vst">${s}</div>`;steps.appendChild(d); });
+  const ob = document.getElementById('vmOpenBtn'), cb = document.getElementById('vmConfBtn');
+  ob.style.display = task.url ? 'block' : 'none';
+  ob.textContent   = (task.openLabel||'Open') + ' →';
+  cb.style.display = task.url ? 'none' : 'block';
+  ob.onclick = () => {
+    if (task.id === 'invite' && playerData?.inviteLink) shareInvite();
+    else if (task.url) openLink(task.url);
+    vmOpened = true;
+    setTimeout(() => { ob.style.display='none'; cb.style.display='block'; }, 1800);
+  };
+  document.getElementById('vmMod').classList.add('on');
+}
+
+function confirmTask() {
+  if (!pendingTask) return;
+  const t = pendingTask;
+  if (!S.done.includes(t.id)) {
+    S.done.push(t.id);
+    if (t.reward > 0) S.tries += t.reward;
+    if (t.id === 'join_tg' && TG_ID) {
+      fetch(`${API}/api/game/joined-group`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({telegramId: TG_ID})
+      }).then(() => { lastFetch=0; fetchPlayer(true); }).catch(()=>{});
+    }
+    saveS(); updateTriesUI(); renderTasks();
+    showToast(t.reward > 0 ? `${t.icon} +${t.reward} ${t.reward===1?'try':'tries'} added! 🦆` : `${t.icon} Verified!`);
+  }
+  closeMod('vmMod'); pendingTask = null; vmOpened = false;
+}
+
+function claimDaily() {
+  const today = new Date().toISOString().split('T')[0];
+  if (S.daily === today) { showToast('Already shared today!'); return; }
+  const msg = '🦆 I just entered the $DEGEN 100 SOL Button!\nBe the LAST to click before 00:00.000 — win 100 SOL!\nJoin @xDegenDuck 🚀';
+  openLink('https://t.me/share/url?url='+encodeURIComponent('https://t.me/xDegenDuck')+'&text='+encodeURIComponent(msg));
+  setTimeout(() => { S.daily=today; S.tries++; saveS(); updateTriesUI(); renderTasks(); showToast('📤 +1 try! Come back tomorrow 🦆'); }, 1500);
+}
+
+/* ═══════════════════════════════════════
+   EVENT COUNTDOWN
+═══════════════════════════════════════ */
+function tickEvent() {
+  const diff = EEND - Date.now();
+  const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=String(Math.max(0,v)).padStart(2,'0'); };
+  if (diff <= 0) { ['evD','evH','evM','evS'].forEach(id=>set(id,0)); return; }
+  set('evD',Math.floor(diff/86400000)); set('evH',Math.floor((diff%86400000)/3600000));
+  set('evM',Math.floor((diff%3600000)/60000)); set('evS',Math.floor((diff%60000)/1000));
+}
+tickEvent(); setInterval(tickEvent, 1000);
+
+/* ═══════════════════════════════════════
+   TIMER + SYNC
+═══════════════════════════════════════ */
+let gameMs   = GMAX;
+let gameOver = false;
+let lastTick = performance.now();
+let lastClk  = Date.now();
+let leaderN  = '🌍 Anonymous Duck';
+let bPaused  = false;
+
+function gameTick(now) {
+  if (gameOver) return;
+  gameMs = Math.max(0, gameMs - (now - lastTick)); lastTick = now;
+  renderTimer();
+  if (gameMs <= 0) { endGame(); return; }
+  requestAnimationFrame(gameTick);
+}
+requestAnimationFrame(ts => { lastTick=ts; gameTick(ts); });
+
+function renderTimer() {
+  const pct = gameMs/GMAX;
+  const m=Math.floor(gameMs/60000), s=Math.floor((gameMs%60000)/1000), ms=Math.floor((gameMs%1000)/10);
+  const dEl=document.getElementById('tDig'), msEl=document.getElementById('tMs');
+  const sub=document.getElementById('tSub'), bar=document.getElementById('tBar');
+  const ring=document.getElementById('ringF'), pulse=document.getElementById('rPulse');
+  const hint=document.getElementById('pHint');
+  if (dEl) dEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (msEl) msEl.textContent = `.${String(ms).padStart(2,'0')}`;
+  let cls;
+  if (gameMs <= DNGR) {
+    cls='danger'; if(sub) sub.textContent='🚨 CLICK NOW — LAST CLICK WINS!';
+    if(hint) hint.textContent='🚨 Timer critical!'; if(pulse) pulse.classList.add('on');
+  } else if (gameMs <= WARN) {
+    cls='warn'; if(sub) sub.textContent='getting close…';
+    if(hint) hint.textContent='⚠️ Timer getting low'; if(pulse) pulse.classList.remove('on');
+  } else {
+    cls='safe'; if(sub) sub.textContent='patience wins 100 SOL';
+    if(hint) hint.textContent='wait… patience wins 100 SOL'; if(pulse) pulse.classList.remove('on');
+  }
+  if (dEl) dEl.className='td '+cls; if (msEl) msEl.className='tms '+cls;
+  const circ=640.9;
+  if (ring) { ring.style.strokeDashoffset=circ-(circ*pct); ring.style.stroke=cls==='danger'?'var(--danger)':cls==='warn'?'var(--warn)':'var(--neon)'; }
+  if (bar)  { bar.style.width=(pct*100)+'%'; bar.style.background=cls==='danger'?'var(--danger)':cls==='warn'?'var(--warn)':'var(--neon)'; }
+}
+
+function updateLeader(name, isMe) {
+  if (name !== undefined) leaderN = name;
+  const n=document.getElementById('lcN'), b=document.getElementById('lcB');
+  if (n) n.textContent = leaderN;
+  if (b) { b.textContent=isMe?'⚡ YOU!':'LEADING'; b.style.color=isMe?'var(--neon)':'var(--gold)'; }
+}
+
+setInterval(() => {
+  const a=document.getElementById('lcA'); if(!a) return;
+  const ago=Math.floor((Date.now()-lastClk)/1000);
+  a.textContent='clicked '+(ago<5?'just now':ago<60?ago+'s ago':Math.floor(ago/60)+'m ago');
+}, 1000);
+
+function endGame() {
+  gameOver=true;
+  const btn=document.getElementById('mainBtn'); if(btn) btn.disabled=true;
+  const d=document.getElementById('tDig'), ms=document.getElementById('tMs');
+  if(d){d.textContent='00:00';d.className='td danger';} if(ms){ms.textContent='.00';ms.className='tms danger';}
+  showToast('🏁 Timer hit zero! '+leaderN+' wins 100 SOL!');
+}
+
+function setSyncUI(on) {
+  const pip=document.getElementById('syncPip'), lbl=document.getElementById('syncLbl');
+  if(pip){pip.classList.toggle('live',on);}
+  if(lbl){lbl.textContent=on?'LIVE':'LOCAL';lbl.classList.toggle('live',on);}
+}
+
+async function syncTimer() {
+  try {
+    const r = await fetch(`${API}/api/game/state`, {signal:AbortSignal.timeout(3000)});
+    if (!r.ok) { setSyncUI(false); return; }
+    const d = await r.json();
+    if (typeof d.remainingMs==='number' && Math.abs(gameMs-d.remainingMs)>500) gameMs=d.remainingMs;
+    if (d.lastClicker?.name && !S.isLeader) updateLeader('🌍 '+d.lastClicker.name, false);
+    if (!d.eventActive && !gameOver) endGame();
+    setSyncUI(true);
+  } catch(e) { setSyncUI(false); }
+}
+syncTimer(); setInterval(syncTimer, 1000);
+
+/* ═══════════════════════════════════════
+   CLICK
+═══════════════════════════════════════ */
+let clickPending = false;
+let flashTmr;
+
+async function humanClick(e) {
+  if (gameOver || clickPending) return;
+
+  // Check join
+  const joinedOk = S.done.includes('join_tg') || playerData?.joinedGroup === true;
+  if (!joinedOk) {
+    // One last attempt to load player data before blocking
+    if (TG_ID) { await fetchPlayer(true); }
+    if (!S.done.includes('join_tg') && !playerData?.joinedGroup) {
+      showToast('⚠️ Join @xDegenDuck on Telegram first!'); go('earn'); return;
+    }
+  }
+
+  if (S.tries <= 0) { document.getElementById('noTryMod').classList.add('on'); return; }
+
+  clickPending = true;
+  const at = gameMs; // timer value at click time
+
+  // Visual feedback
+  const fl = document.getElementById('pflash');
+  if(fl){fl.classList.add('pop');clearTimeout(flashTmr);flashTmr=setTimeout(()=>fl.classList.remove('pop'),100);}
+  try { tg?.HapticFeedback?.impactOccurred('medium'); } catch(e) {}
+  const ft=document.createElement('div');ft.className='ftxt';ft.textContent='↺ RESET!';
+  const cx=e?.clientX??window.innerWidth/2, cy=e?.clientY??window.innerHeight/2;
+  ft.style.left=(cx-30)+'px';ft.style.top=(cy-20)+'px';
+  document.body.appendChild(ft);setTimeout(()=>ft.remove(),840);
+
+  // Immediately update UI
+  S.tries--; if(S.best===null||at<S.best) S.best=at; S.isLeader=true;
+  saveS(); updateTriesUI(); updateLeader('🦆 '+anon(), true); lastClk=Date.now();
+  addBanner('🦆', true, at); gameMs = GMAX;
+
+  // Send to server
+  if (TG_ID) {
+    try {
+      const resp = await fetch(`${API}/api/game/click`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          telegramId: TG_ID,
+          username:   TG_USER?.username   || null,
+          firstName:  TG_USER?.first_name || null,
+          timerMsLeft: at
+        }),
+        signal: AbortSignal.timeout(8000)
+      });
+      const data = await resp.json();
+      if (data.success) {
+        S.tries = data.triesRemaining;
+        if (data.bestClickMs != null) S.best = data.bestClickMs;
+        saveS(); updateTriesUI();
+        gameMs = data.remainingMs || GMAX;
+        showToast('⏱ Timer reset! You\'re the last clicker! 🦆');
+        setSyncUI(true);
+        setTimeout(fetchLB, 2000);
+        setTimeout(() => fetchPlayer(true), 2000);
+      } else if (data.error === 'No tries remaining') {
+        S.tries = 0; saveS(); updateTriesUI();
+        document.getElementById('noTryMod').classList.add('on');
+      } else {
+        showToast('⚠️ Could not record click. Try again.');
+      }
+    } catch(err) {
+      showToast('⏱ Reset (offline)');
+    }
+  } else {
+    showToast('⏱ Reset! Open via bot for full tracking.');
+  }
+
+  clickPending = false;
+}
+
+/* ═══════════════════════════════════════
+   BANNER
+═══════════════════════════════════════ */
+let bannerItems = [];
+function addBanner(flag, isYou, ms) {
+  bannerItems.unshift({flag, isYou, time:fmt(ms)});
+  if(bannerItems.length>20) bannerItems.pop();
+  renderBanner();
+}
+function renderBanner() {
+  const track=document.getElementById('bannerTrack'); if(!track) return;
+  track.innerHTML='';
+  const items=bannerItems.slice(0,8); if(!items.length) return;
+  const mk=arr=>arr.forEach(item=>{const d=document.createElement('div');d.className='bi'+(item.isYou?' you':'');d.innerHTML=`<span>${item.flag}</span><span>${item.isYou?'You':'Player'} @ ${item.time}</span>`;track.appendChild(d);});
+  mk(items);
+  if(bannerItems.length>=5){mk(items);track.classList.add('bs');}else track.classList.remove('bs');
+}
+
+/* ═══════════════════════════════════════
+   VISUAL BOTS
+═══════════════════════════════════════ */
+function botClick() {
+  if (gameOver||bPaused) return;
+  const flag=rFlag();
+  if (!S.isLeader) updateLeader(flag+' '+rBot(), false);
+  addBanner(flag, false, gameMs);
+  if (gameMs < VFLR) gameMs=GMAX;
+  lastClk=Date.now();
+}
+function schedBots() {
+  if (gameOver) return;
+  if (!bPaused) {
+    const rand=Math.random();
+    if (rand<0.2) { const n=Math.floor(Math.random()*4)+3; for(let i=0;i<n;i++) setTimeout(()=>{if(!gameOver&&!bPaused)botClick();},i*(150+Math.random()*500)); }
+    else if (rand<0.55) { botClick(); setTimeout(()=>{if(!gameOver&&!bPaused)botClick();},200+Math.random()*800); }
+    else botClick();
+  }
+  const gap=gameMs<VFLR+30000?600+Math.random()*1200:gameMs<180000?900+Math.random()*2000:gameMs<240000?1200+Math.random()*3000:1800+Math.random()*4000;
+  setTimeout(schedBots, gap);
+}
+
+/* ═══════════════════════════════════════
+   LEADERBOARD
+═══════════════════════════════════════ */
+async function fetchLB() {
+  try {
+    const r = await fetch(`${API}/api/game/leaderboard`, {signal:AbortSignal.timeout(6000)});
+    if (!r.ok) return;
+    const d = await r.json();
+    renderLB(d.leaderboard || []);
+  } catch(e) {}
+}
+
+function renderLB(entries) {
+  const el=document.getElementById('lbTbl'); if(!el) return;
+  el.innerHTML='';
+  if (!entries.length) {
+    el.innerHTML='<div style="padding:1rem;text-align:center;color:rgba(255,255,255,.3);font-size:.6rem">No entries yet — be the first! 🦆</div>';
+    return;
+  }
+  const pc=['g','s','b'];
+  const rcls=['r1','r2','r3'];
+  entries.slice(0,8).forEach((e,i) => {
+    const row=document.createElement('div');
+    row.className=`lbrow ${rcls[i]||''}`;
+    row.innerHTML=`<div class="lb-pos ${pc[i]||''}">${i+1}</div><div class="lb-av">${rAv()}</div><div class="lb-id">${e.displayName}</div><div class="lb-time ${tCls(e.bestClickMs)}">${fmt(e.bestClickMs)}</div>`;
+    el.appendChild(row);
+  });
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+name)?.classList.add('active');
+  document.getElementById('nb-'+name)?.classList.add('active');
+  window.scrollTo(0,0);
+  if (name === 'earn') {
+    renderTasks(); updateTriesUI(); renderStats();
+    fetchPlayer(); // uses throttle so won't over-fetch
+  } else if (name === 'game') {
+    fetchLB();
+  }
+}
+
+/* ═══════════════════════════════════════
+   INIT — everything ready here
+═══════════════════════════════════════ */
+loadS();           // Load saved state FIRST
+initTgId();        // Extract tgId AFTER S is loaded
+
+anon();            // Ensure anon ID exists
+go('game');        // Show game screen
+updateTriesUI();   // Show current tries
+renderTasks();     // Show tasks
+
+// Seed banner with visual activity
+for (let i=0;i<5;i++) setTimeout(()=>addBanner(rFlag(),false,Math.floor(Math.random()*GMAX)),i*350);
+
+// Start bots after 2s
+setTimeout(schedBots, 2000);
+
+// Fetch leaderboard immediately
+fetchLB();
+setInterval(fetchLB, 25000);
+
+// Fetch player data — retry until TG_ID is available
+(function tryFetchPlayer(attempt) {
+  if (TG_ID) {
+    fetchPlayer(true);
+  } else if (attempt < 12) {
+    // Retry — sometimes tg.initDataUnsafe isn't ready immediately
+    setTimeout(() => {
+      initTgId(); // re-attempt extraction
+      tryFetchPlayer(attempt + 1);
+    }, 500);
+  }
+})(0);
+
+setInterval(() => fetchPlayer(), 30000);
+
+setSyncUI(false);
+</script>
+</body>
+</html>
